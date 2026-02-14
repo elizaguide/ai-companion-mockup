@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Name Your Companion - Step 1/6</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 3px;
+            width: 16.67%;
+            transition: width 0.5s ease;
+        }
+
+        .step-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .step-number {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .input-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .archetype-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .archetype-option {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .archetype-option:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .archetype-option.selected {
+            border-color: #667eea;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        }
+
+        .archetype-icon {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .archetype-name {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .archetype-desc {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .preview-section {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .preview-header {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .chat-preview {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            min-height: 200px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            border-radius: 18px;
+            max-width: 80%;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .user-message {
+            background: #667eea;
+            color: white;
+            margin-left: auto;
+        }
+
+        .ai-message {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            color: #888;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .typing-dots {
+            margin-left: 5px;
+        }
+
+        .typing-dots span {
+            animation: typing 1.5s infinite;
+            margin-right: 2px;
+        }
+
+        .typing-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="step-header">
+            <div class="step-number">Step 1 of 6</div>
+            <h1>Meet Your Companion</h1>
+            <p class="subtitle">Give them a name and choose their core personality</p>
+        </div>
+
+        <div class="main-content">
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="companionName">What would you like to call them?</label>
+                    <input type="text" id="companionName" placeholder="Enter a name..." oninput="updateName()">
+                </div>
+
+                <div class="input-group">
+                    <label>Choose their core personality type:</label>
+                    <div class="archetype-grid">
+                        <div class="archetype-option" onclick="selectArchetype('sage')" data-type="sage">
+                            <div class="archetype-icon">🧙‍♂️</div>
+                            <div class="archetype-name">The Sage</div>
+                            <div class="archetype-desc">Wise & thoughtful</div>
+                        </div>
+                        <div class="archetype-option selected" onclick="selectArchetype('friend')" data-type="friend">
+                            <div class="archetype-icon">😊</div>
+                            <div class="archetype-name">Best Friend</div>
+                            <div class="archetype-desc">Supportive & fun</div>
+                        </div>
+                        <div class="archetype-option" onclick="selectArchetype('coach')" data-type="coach">
+                            <div class="archetype-icon">💪</div>
+                            <div class="archetype-name">Life Coach</div>
+                            <div class="archetype-desc">Motivating & direct</div>
+                        </div>
+                        <div class="archetype-option" onclick="selectArchetype('creative')" data-type="creative">
+                            <div class="archetype-icon">🎨</div>
+                            <div class="archetype-name">Creative Soul</div>
+                            <div class="archetype-desc">Inspiring & artistic</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-section">
+                <div class="preview-header">Live Preview</div>
+                <div class="chat-preview">
+                    <div class="chat-message user-message">
+                        Hi! I'm excited to meet you.
+                    </div>
+                    <div class="chat-message ai-message" id="aiResponse">
+                        Hey there! I'm Alex, and I'm so happy we're connecting! I have a feeling we're going to have some amazing conversations together. What's been the best part of your day so far? 😊
+                    </div>
+                    <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                        <span id="companionNameDisplay">Alex</span> is typing
+                        <div class="typing-dots">
+                            <span>.</span>
+                            <span>.</span>
+                            <span>.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="btn btn-secondary" onclick="goBack()">
+                ← Back
+            </button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">
+                Continue →
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentArchetype = 'friend';
+        let companionName = '';
+
+        const archetypeResponses = {
+            sage: "Greetings, dear friend. I am [NAME], and I sense great wisdom waiting to unfold in our conversations. What questions are stirring in your mind today?",
+            friend: "Hey there! I'm [NAME], and I'm so happy we're connecting! I have a feeling we're going to have some amazing conversations together. What's been the best part of your day so far? 😊",
+            coach: "Hello! I'm [NAME], your personal growth partner. I'm here to help you crush your goals and become the best version of yourself. What's one thing you want to improve in your life?",
+            creative: "Hi beautiful soul! I'm [NAME], and I'm absolutely thrilled to meet you! ✨ I can already feel the creative energy between us. What's inspiring you lately?"
+        };
+
+        function updateName() {
+            const nameInput = document.getElementById('companionName');
+            companionName = nameInput.value.trim();
+            
+            const displayName = companionName || 'Alex';
+            document.getElementById('companionNameDisplay').textContent = displayName;
+            
+            updateResponse();
+            
+            // Enable/disable continue button
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.disabled = !companionName;
+        }
+
+        function selectArchetype(type) {
+            // Remove selected class from all options
+            document.querySelectorAll('.archetype-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            document.querySelector(`[data-type="${type}"]`).classList.add('selected');
+            
+            currentArchetype = type;
+            updateResponse();
+        }
+
+        function updateResponse() {
+            const displayName = companionName || 'Alex';
+            const response = archetypeResponses[currentArchetype].replace('[NAME]', displayName);
+            
+            // Show typing indicator
+            const typingIndicator = document.getElementById('typingIndicator');
+            const aiResponse = document.getElementById('aiResponse');
+            
+            typingIndicator.style.display = 'flex';
+            aiResponse.style.display = 'none';
+            
+            // After 1 second, show the response
+            setTimeout(() => {
+                aiResponse.textContent = response;
+                aiResponse.style.display = 'block';
+                typingIndicator.style.display = 'none';
+            }, 1000);
+        }
+
+        function nextStep() {
+            if (!companionName) {
+                alert('Please give your companion a name first!');
+                return;
+            }
+            
+            // Store data in localStorage
+            localStorage.setItem('companionData', JSON.stringify({
+                name: companionName,
+                archetype: currentArchetype
+            }));
+            
+            window.location.href = 'step2-appearance.html';
+        }
+
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        // Initialize with disabled continue button
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('nextBtn').disabled = true;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Define Relationship - Step 4/6</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 3px;
+            width: 66.67%;
+            transition: width 0.5s ease;
+        }
+
+        .step-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .step-number {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .content-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .section-subtitle {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .role-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .role-option {
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .role-option:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .role-option.selected {
+            border-color: #667eea;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        }
+
+        .role-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .role-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .role-description {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .communication-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .comm-option {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .comm-option:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .comm-option.selected {
+            border-color: #667eea;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        }
+
+        .comm-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .comm-desc {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .boundaries-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .boundary-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .boundary-item:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .boundary-checkbox {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+        }
+
+        .boundary-text {
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .relationship-preview {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .preview-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .preview-text {
+            font-style: italic;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .role-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .communication-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="step-header">
+            <div class="step-number">Step 4 of 6</div>
+            <h1>Define Your Relationship</h1>
+            <p class="subtitle">How do you want to interact? What role will they play in your life?</p>
+        </div>
+
+        <div class="content-sections">
+            <div class="section">
+                <div class="section-title">What role do you want them to play?</div>
+                <div class="section-subtitle">This shapes how they approach conversations and support</div>
+                
+                <div class="role-options">
+                    <div class="role-option selected" onclick="selectRole('companion')" data-role="companion">
+                        <div class="role-icon">🤝</div>
+                        <div class="role-name">Life Companion</div>
+                        <div class="role-description">A friend who's always there, sharing daily life and growing together</div>
+                    </div>
+                    
+                    <div class="role-option" onclick="selectRole('mentor')" data-role="mentor">
+                        <div class="role-icon">🧙‍♂️</div>
+                        <div class="role-name">Wise Mentor</div>
+                        <div class="role-description">Provides guidance, wisdom, and perspective on life's challenges</div>
+                    </div>
+                    
+                    <div class="role-option" onclick="selectRole('coach')" data-role="coach">
+                        <div class="role-icon">💪</div>
+                        <div class="role-name">Personal Coach</div>
+                        <div class="role-description">Motivates you toward goals with accountability and encouragement</div>
+                    </div>
+                    
+                    <div class="role-option" onclick="selectRole('therapist')" data-role="therapist">
+                        <div class="role-icon">💚</div>
+                        <div class="role-name">Emotional Support</div>
+                        <div class="role-description">Listens deeply and helps process emotions and difficult times</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Communication Style Preferences</div>
+                <div class="section-subtitle">How do you like to communicate?</div>
+                
+                <div class="communication-grid">
+                    <div class="comm-option selected" onclick="selectCommunication('balanced')" data-comm="balanced">
+                        <div class="comm-title">Balanced Conversations</div>
+                        <div class="comm-desc">Mix of deep talks and light chat</div>
+                    </div>
+                    
+                    <div class="comm-option" onclick="selectCommunication('deep')" data-comm="deep">
+                        <div class="comm-title">Deep & Meaningful</div>
+                        <div class="comm-desc">Focus on profound topics and growth</div>
+                    </div>
+                    
+                    <div class="comm-option" onclick="selectCommunication('supportive')" data-comm="supportive">
+                        <div class="comm-title">Supportive Check-ins</div>
+                        <div class="comm-desc">Regular emotional support and encouragement</div>
+                    </div>
+                    
+                    <div class="comm-option" onclick="selectCommunication('practical')" data-comm="practical">
+                        <div class="comm-title">Practical & Goal-Focused</div>
+                        <div class="comm-desc">Action-oriented productivity conversations</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Relationship Boundaries</div>
+                <div class="section-subtitle">What feels comfortable for your interactions?</div>
+                
+                <div class="boundaries-section">
+                    <div class="boundary-item" onclick="toggleBoundary('proactive-checkins')">
+                        <input type="checkbox" class="boundary-checkbox" id="proactive-checkins" checked>
+                        <div class="boundary-text">They can proactively check in on you during the day</div>
+                    </div>
+                    
+                    <div class="boundary-item" onclick="toggleBoundary('gentle-challenges')">
+                        <input type="checkbox" class="boundary-checkbox" id="gentle-challenges" checked>
+                        <div class="boundary-text">They can gently challenge you to grow and improve</div>
+                    </div>
+                    
+                    <div class="boundary-item" onclick="toggleBoundary('personal-questions')">
+                        <input type="checkbox" class="boundary-checkbox" id="personal-questions" checked>
+                        <div class="boundary-text">They can ask personal questions to understand you better</div>
+                    </div>
+                    
+                    <div class="boundary-item" onclick="toggleBoundary('emotion-discussions')">
+                        <input type="checkbox" class="boundary-checkbox" id="emotion-discussions" checked>
+                        <div class="boundary-text">They can bring up emotional topics when they sense you need support</div>
+                    </div>
+                    
+                    <div class="boundary-item" onclick="toggleBoundary('goal-accountability')">
+                        <input type="checkbox" class="boundary-checkbox" id="goal-accountability">
+                        <div class="boundary-text">They can hold you accountable to goals and commitments</div>
+                    </div>
+                    
+                    <div class="boundary-item" onclick="toggleBoundary('lifestyle-suggestions')">
+                        <input type="checkbox" class="boundary-checkbox" id="lifestyle-suggestions">
+                        <div class="boundary-text">They can suggest changes to improve your wellbeing</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="relationship-preview" id="relationshipPreview">
+            <div class="preview-title">Your Relationship Dynamic</div>
+            <div class="preview-text" id="previewText">
+                "I'm here as your life companion - someone who genuinely cares about your daily experiences and growth. We'll have balanced conversations, and I'm comfortable checking in on you, asking personal questions, and discussing emotions when needed. I'll be supportive but respectful of your boundaries."
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="btn btn-secondary" onclick="goBack()">
+                ← Back
+            </button>
+            <button class="btn btn-primary" onclick="nextStep()">
+                Continue →
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let companionData = {};
+        let selectedRole = 'companion';
+        let selectedCommunication = 'balanced';
+        let selectedBoundaries = ['proactive-checkins', 'gentle-challenges', 'personal-questions', 'emotion-discussions'];
+
+        const roleDescriptions = {
+            companion: "I'm here as your life companion - someone who genuinely cares about your daily experiences and growth.",
+            mentor: "I'm here as your wise mentor - offering guidance, perspective, and wisdom drawn from deep understanding.",
+            coach: "I'm here as your personal coach - focused on helping you achieve your goals with motivation and accountability.",
+            therapist: "I'm here as your emotional support - providing a safe space to process feelings and navigate life's challenges."
+        };
+
+        const communicationDescriptions = {
+            balanced: "We'll have balanced conversations",
+            deep: "We'll focus on meaningful, profound discussions",
+            supportive: "I'll regularly check in with supportive encouragement", 
+            practical: "We'll stay focused on practical goals and actionable steps"
+        };
+
+        function loadCompanionData() {
+            const saved = localStorage.getItem('companionData');
+            if (saved) {
+                companionData = JSON.parse(saved);
+            }
+        }
+
+        function selectRole(role) {
+            // Remove selected class from all roles
+            document.querySelectorAll('.role-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            document.querySelector(`[data-role="${role}"]`).classList.add('selected');
+            
+            selectedRole = role;
+            updatePreview();
+        }
+
+        function selectCommunication(comm) {
+            // Remove selected class from all communication options
+            document.querySelectorAll('.comm-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            document.querySelector(`[data-comm="${comm}"]`).classList.add('selected');
+            
+            selectedCommunication = comm;
+            updatePreview();
+        }
+
+        function toggleBoundary(boundaryId) {
+            const checkbox = document.getElementById(boundaryId);
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                if (!selectedBoundaries.includes(boundaryId)) {
+                    selectedBoundaries.push(boundaryId);
+                }
+            } else {
+                selectedBoundaries = selectedBoundaries.filter(b => b !== boundaryId);
+            }
+            
+            updatePreview();
+        }
+
+        function updatePreview() {
+            let previewText = roleDescriptions[selectedRole] + " " + communicationDescriptions[selectedCommunication];
+            
+            if (selectedBoundaries.length > 0) {
+                previewText += ", and I'm comfortable ";
+                
+                const boundaryTexts = [];
+                if (selectedBoundaries.includes('proactive-checkins')) boundaryTexts.push("checking in on you");
+                if (selectedBoundaries.includes('gentle-challenges')) boundaryTexts.push("gently challenging you to grow");
+                if (selectedBoundaries.includes('personal-questions')) boundaryTexts.push("asking personal questions");
+                if (selectedBoundaries.includes('emotion-discussions')) boundaryTexts.push("discussing emotions when needed");
+                if (selectedBoundaries.includes('goal-accountability')) boundaryTexts.push("holding you accountable to goals");
+                if (selectedBoundaries.includes('lifestyle-suggestions')) boundaryTexts.push("suggesting lifestyle improvements");
+                
+                if (boundaryTexts.length > 1) {
+                    previewText += boundaryTexts.slice(0, -1).join(", ") + ", and " + boundaryTexts[boundaryTexts.length - 1];
+                } else {
+                    previewText += boundaryTexts[0];
+                }
+            }
+            
+            previewText += ". I'll be supportive but always respectful of your boundaries.";
+            
+            document.getElementById('previewText').textContent = `"${previewText}"`;
+        }
+
+        function nextStep() {
+            // Save relationship data
+            companionData.relationship = {
+                role: selectedRole,
+                communication: selectedCommunication,
+                boundaries: selectedBoundaries
+            };
+
+            localStorage.setItem('companionData', JSON.stringify(companionData));
+            window.location.href = 'step5-memory.html';
+        }
+
+        function goBack() {
+            window.location.href = 'step3-personality.html';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCompanionData();
+            updatePreview();
+        });
+    </script>
+</body>
+</html>

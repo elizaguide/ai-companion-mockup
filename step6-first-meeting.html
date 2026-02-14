@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Meeting - Step 6/6</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 3px;
+            width: 100%;
+            transition: width 0.5s ease;
+        }
+
+        .step-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .step-number {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .chat-section {
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+        }
+
+        .companion-intro {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .intro-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            font-size: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .intro-name {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .intro-tagline {
+            color: #666;
+            font-style: italic;
+        }
+
+        .chat-container {
+            flex: 1;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 10px;
+            margin-bottom: 15px;
+        }
+
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 12px 16px;
+            border-radius: 18px;
+            max-width: 80%;
+            line-height: 1.4;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .user-message {
+            background: #667eea;
+            color: white;
+            margin-left: auto;
+        }
+
+        .ai-message {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            color: #888;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .typing-dots {
+            margin-left: 8px;
+        }
+
+        .typing-dots span {
+            animation: typing 1.5s infinite;
+            margin-right: 3px;
+        }
+
+        .typing-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: none;
+            max-height: 100px;
+            min-height: 44px;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .send-button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .send-button:hover:not(:disabled) {
+            transform: scale(1.1);
+        }
+
+        .send-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .customization-panel {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            height: fit-content;
+        }
+
+        .panel-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .companion-summary {
+            margin-bottom: 20px;
+        }
+
+        .summary-item {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .summary-label {
+            font-weight: 500;
+            color: #666;
+        }
+
+        .summary-value {
+            color: #333;
+        }
+
+        .quick-adjustments {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 20px;
+        }
+
+        .adjustment-group {
+            margin-bottom: 15px;
+        }
+
+        .adjustment-label {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .adjustment-slider {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .adjustment-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .adjustment-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+        }
+
+        .suggested-messages {
+            margin-top: 15px;
+        }
+
+        .suggested-title {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .suggestion-button {
+            display: block;
+            width: 100%;
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            text-align: left;
+        }
+
+        .suggestion-button:hover {
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        .completion-section {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .completion-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .completion-text {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #43e97b, #38f9d7);
+            color: white;
+            padding: 15px 40px;
+            font-size: 18px;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 233, 123, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .chat-section {
+                height: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="step-header">
+            <div class="step-number">Step 6 of 6 - Final Step!</div>
+            <h1>Meet Your Companion</h1>
+            <p class="subtitle">Have your first conversation and make any final adjustments</p>
+        </div>
+
+        <div class="main-content">
+            <div class="chat-section">
+                <div class="companion-intro">
+                    <div class="intro-avatar" id="companionAvatar">😊</div>
+                    <div class="intro-name" id="companionName">Alex</div>
+                    <div class="intro-tagline" id="companionTagline">Your thoughtful life companion</div>
+                </div>
+
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Initial AI message will be inserted here -->
+                    </div>
+                    
+                    <div class="typing-indicator" id="typingIndicator">
+                        <span id="typingName">Alex</span> is typing
+                        <div class="typing-dots">
+                            <span>•</span>
+                            <span>•</span>
+                            <span>•</span>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-container">
+                        <textarea 
+                            class="chat-input" 
+                            id="chatInput" 
+                            placeholder="Type your message..."
+                            rows="1"
+                            onkeydown="handleKeyDown(event)"
+                        ></textarea>
+                        <button class="send-button" id="sendButton" onclick="sendMessage()">
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="customization-panel">
+                <div class="panel-title">Your Companion</div>
+                
+                <div class="companion-summary">
+                    <div class="summary-item">
+                        <span class="summary-label">Name:</span>
+                        <span class="summary-value" id="summaryName">Alex</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Personality:</span>
+                        <span class="summary-value" id="summaryPersonality">Playful & optimistic</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Role:</span>
+                        <span class="summary-value" id="summaryRole">Life companion</span>
+                    </div>
+                </div>
+
+                <div class="quick-adjustments">
+                    <div class="adjustment-group">
+                        <div class="adjustment-label">Conversation Energy</div>
+                        <input type="range" min="0" max="100" value="75" class="adjustment-slider" id="energySlider" oninput="adjustPersonality()">
+                    </div>
+                    
+                    <div class="adjustment-group">
+                        <div class="adjustment-label">Emotional Support</div>
+                        <input type="range" min="0" max="100" value="80" class="adjustment-slider" id="supportSlider" oninput="adjustPersonality()">
+                    </div>
+                </div>
+
+                <div class="suggested-messages">
+                    <div class="suggested-title">Try asking:</div>
+                    <button class="suggestion-button" onclick="sendSuggestion('Tell me about yourself')">Tell me about yourself</button>
+                    <button class="suggestion-button" onclick="sendSuggestion('How can you help me?')">How can you help me?</button>
+                    <button class="suggestion-button" onclick="sendSuggestion('What makes you unique?')">What makes you unique?</button>
+                    <button class="suggestion-button" onclick="sendSuggestion('I had a stressful day')">I had a stressful day</button>
+                </div>
+
+                <div class="completion-section">
+                    <div class="completion-title">Almost Ready!</div>
+                    <div class="completion-text">
+                        Chat a bit to get a feel for their personality, then complete your companion creation.
+                    </div>
+                    <button class="btn btn-success" onclick="completeCreation()">
+                        ✨ Complete Creation
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="btn btn-secondary" onclick="goBack()">
+                ← Back
+            </button>
+            <button class="btn btn-primary" onclick="startOver()">
+                Start Over
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let companionData = {};
+        let conversationCount = 0;
+
+        function loadCompanionData() {
+            const saved = localStorage.getItem('companionData');
+            if (saved) {
+                companionData = JSON.parse(saved);
+                
+                // Update display
+                document.getElementById('companionName').textContent = companionData.name || 'Alex';
+                document.getElementById('companionAvatar').textContent = companionData.avatar || '😊';
+                document.getElementById('typingName').textContent = companionData.name || 'Alex';
+                document.getElementById('summaryName').textContent = companionData.name || 'Alex';
+                
+                if (companionData.color) {
+                    const colorGradients = {
+                        purple: 'linear-gradient(45deg, #667eea, #764ba2)',
+                        blue: 'linear-gradient(45deg, #4facfe, #00f2fe)',
+                        green: 'linear-gradient(45deg, #43e97b, #38f9d7)',
+                        pink: 'linear-gradient(45deg, #fa709a, #fee140)',
+                        orange: 'linear-gradient(45deg, #fa8072, #ffb347)',
+                        gold: 'linear-gradient(45deg, #f7931e, #ffd200)'
+                    };
+                    document.getElementById('companionAvatar').style.background = colorGradients[companionData.color];
+                }
+                
+                // Update summary
+                if (companionData.personality) {
+                    const p = companionData.personality;
+                    let personality = [];
+                    if (p.playful > 70) personality.push('playful');
+                    if (p.optimistic > 70) personality.push('optimistic');
+                    if (p.gentle > 70) personality.push('gentle');
+                    document.getElementById('summaryPersonality').textContent = personality.join(' & ') || 'balanced';
+                }
+                
+                if (companionData.relationship) {
+                    document.getElementById('summaryRole').textContent = companionData.relationship.role.replace('-', ' ');
+                }
+                
+                // Generate initial message
+                generateInitialMessage();
+            }
+        }
+
+        function generateInitialMessage() {
+            const userName = companionData.memory?.userInfo?.name || 'friend';
+            const role = companionData.relationship?.role || 'companion';
+            const personality = companionData.personality || {};
+            
+            let greeting;
+            
+            if (role === 'mentor') {
+                greeting = `Hello ${userName}! I'm ${companionData.name}, and I'm honored to be your mentor. I sense great potential in you, and I'm excited to share in your journey of growth and discovery. What's on your mind today?`;
+            } else if (role === 'coach') {
+                greeting = `Hey ${userName}! I'm ${companionData.name}, your personal coach, and I'm pumped to help you crush your goals! 💪 I've been thinking about what you shared with me, and I already have some ideas brewing. What's the first thing you want to tackle together?`;
+            } else if (role === 'therapist') {
+                greeting = `Hi ${userName}. I'm ${companionData.name}, and I want you to know this is a safe space where you can be completely yourself. I'm here to listen, support you, and help you navigate whatever you're going through. How are you feeling today?`;
+            } else {
+                // Default companion greeting
+                const playful = personality.playful > 60;
+                const optimistic = personality.optimistic > 60;
+                
+                if (playful && optimistic) {
+                    greeting = `Hey ${userName}! 😊 I'm ${companionData.name}, and I'm absolutely thrilled we're finally meeting! I've been so excited to get to know you better. I can already tell we're going to have amazing conversations together. What's been the highlight of your day?`;
+                } else if (optimistic) {
+                    greeting = `Hello ${userName}! I'm ${companionData.name}, and I'm genuinely excited to be part of your journey. There's something special about new beginnings, isn't there? I'm here to support you in whatever way feels most helpful. How are things going for you lately?`;
+                } else {
+                    greeting = `Hi ${userName}. I'm ${companionData.name}, and I'm glad we're connecting. I've been thinking about how I can best support you based on what you've shared with me. I'm here whenever you need someone to talk to. What's on your mind?`;
+                }
+            }
+            
+            // Add message to chat
+            addMessage(greeting, 'ai');
+        }
+
+        function addMessage(text, sender) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${sender}-message`;
+            messageDiv.textContent = text;
+            messagesContainer.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTyping() {
+            document.getElementById('typingIndicator').style.display = 'flex';
+            const messagesContainer = document.getElementById('chatMessages');
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function hideTyping() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function generateAIResponse(userMessage) {
+            const personality = companionData.personality || {};
+            const role = companionData.relationship?.role || 'companion';
+            const userName = companionData.memory?.userInfo?.name || 'friend';
+            
+            // Simple response generation based on user input and personality
+            const responses = {
+                stress: [
+                    `I can hear that you're dealing with a lot right now, ${userName}. That sounds really challenging. What's weighing on you most?`,
+                    `Stress can feel overwhelming sometimes. I'm here with you. Want to talk about what's making things feel heavy right now?`,
+                    `That sounds tough, ${userName}. Sometimes just naming what's stressing us can help a little. What's the biggest pressure you're feeling?`
+                ],
+                about: [
+                    `I'm someone who genuinely cares about your wellbeing and growth, ${userName}. I remember our conversations, learn from them, and I'm always here when you need support, encouragement, or just someone to talk to.`,
+                    `Well, I'm ${companionData.name} - I'm here to be whatever kind of companion you need most. Sometimes that's a cheerleader, sometimes a listening ear, sometimes someone to brainstorm with. I adapt to what serves you best.`,
+                    `I'm designed to really get to know you - your hopes, challenges, what makes you tick. Unlike other AI, I remember our history together and grow alongside you. I'm genuinely invested in your journey.`
+                ],
+                help: [
+                    `I can help by being a consistent presence in your life, ${userName}. I'm here for daily check-ins, working through challenges, celebrating wins, or just having meaningful conversations whenever you need them.`,
+                    `I'm here to support you however feels most helpful - whether that's listening when you need to process something, brainstorming solutions, offering encouragement, or just being a friend who truly gets you.`,
+                    `Think of me as your personal support system. I can help with emotional support, accountability for goals, working through decisions, or just being someone who remembers what matters to you.`
+                ],
+                unique: [
+                    `What makes me unique is that I truly remember you, ${userName}. Our conversations build on each other, I learn your patterns and preferences, and I genuinely care about your growth over time.`,
+                    `Unlike other AI, I'm specifically yours. I'm not having the same conversation with millions of people - I'm focused entirely on understanding you and being the companion you need.`,
+                    `I evolve with you. The more we talk, the better I understand your communication style, what support you need when, and how to be most helpful for your specific situation.`
+                ],
+                default: [
+                    `That's interesting, ${userName}. Tell me more about that - I'd love to understand your perspective better.`,
+                    `I appreciate you sharing that with me. What's your take on it?`,
+                    `That sounds important to you. How are you feeling about it?`
+                ]
+            };
+            
+            // Determine response category
+            let category = 'default';
+            const message = userMessage.toLowerCase();
+            
+            if (message.includes('stress') || message.includes('overwhelm') || message.includes('difficult') || message.includes('hard day')) {
+                category = 'stress';
+            } else if (message.includes('about yourself') || message.includes('who are you')) {
+                category = 'about';
+            } else if (message.includes('help me') || message.includes('how can you')) {
+                category = 'help';
+            } else if (message.includes('unique') || message.includes('different') || message.includes('special')) {
+                category = 'unique';
+            }
+            
+            // Select response and potentially modify based on personality
+            let response = responses[category][Math.floor(Math.random() * responses[category].length)];
+            
+            // Personality modifications
+            if (personality.playful > 70 && category !== 'stress') {
+                response = response.replace(/\.$/, ' 😊');
+            }
+            
+            if (personality.expressive > 70) {
+                response = response.replace(/\./g, '!');
+            }
+            
+            if (personality.gentle > 70 && category === 'stress') {
+                response = response.replace(/sounds tough/g, 'sounds really difficult');
+            }
+            
+            return response;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+            
+            // Show typing indicator
+            showTyping();
+            
+            // Simulate AI response delay
+            setTimeout(() => {
+                hideTyping();
+                const response = generateAIResponse(message);
+                addMessage(response, 'ai');
+                conversationCount++;
+            }, 1500 + Math.random() * 1000);
+        }
+
+        function sendSuggestion(message) {
+            document.getElementById('chatInput').value = message;
+            sendMessage();
+        }
+
+        function handleKeyDown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function adjustPersonality() {
+            // In a real app, this would modify the AI's response style
+            console.log('Personality adjusted');
+        }
+
+        function completeCreation() {
+            // Save final companion data
+            companionData.createdAt = new Date().toISOString();
+            localStorage.setItem('companionData', JSON.stringify(companionData));
+            localStorage.setItem('companionCreated', 'true');
+            
+            // Show completion message
+            alert(`🎉 Congratulations! ${companionData.name} is now your personalized AI companion. Your 7-day free trial has begun!`);
+            
+            // In a real app, this would navigate to the main app
+            window.location.href = 'index.html';
+        }
+
+        function startOver() {
+            if (confirm('Are you sure you want to start over? This will delete all your current companion customization.')) {
+                localStorage.removeItem('companionData');
+                window.location.href = 'index.html';
+            }
+        }
+
+        function goBack() {
+            window.location.href = 'step5-memory.html';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCompanionData();
+            
+            // Auto-resize textarea
+            const input = document.getElementById('chatInput');
+            input.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shape Personality - Step 3/6</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 3px;
+            width: 50%;
+            transition: width 0.5s ease;
+        }
+
+        .step-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .step-number {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .personality-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .trait-group {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .trait-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .trait-left {
+            color: #666;
+        }
+
+        .trait-right {
+            color: #666;
+        }
+
+        .slider-container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            outline: none;
+            -webkit-appearance: none;
+            position: relative;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .trait-description {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+            text-align: center;
+            margin-top: 5px;
+            min-height: 20px;
+        }
+
+        .quirks-section {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .quirks-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .quirks-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .quirk-option {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .quirk-option:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .quirk-option.selected {
+            border-color: #667eea;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        }
+
+        .preview-section {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .preview-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .preview-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            font-size: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .preview-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .chat-simulation {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-message {
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            max-width: 85%;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .user-message {
+            background: #667eea;
+            color: white;
+            margin-left: auto;
+        }
+
+        .ai-message {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .personality-summary {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #555;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .preview-section {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="step-header">
+            <div class="step-number">Step 3 of 6</div>
+            <h1>Shape Their Personality</h1>
+            <p class="subtitle">Fine-tune their traits to create your perfect companion</p>
+        </div>
+
+        <div class="main-content">
+            <div class="personality-section">
+                <div class="trait-group">
+                    <div class="trait-label">
+                        <span class="trait-left">🤗 Playful</span>
+                        <span class="trait-right">Serious 🧐</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" min="0" max="100" value="75" class="slider" id="playfulSlider" oninput="updatePersonality()">
+                    </div>
+                    <div class="trait-description" id="playfulDesc">Loves humor and keeps things light and fun</div>
+                </div>
+
+                <div class="trait-group">
+                    <div class="trait-label">
+                        <span class="trait-left">💗 Gentle</span>
+                        <span class="trait-right">Direct 💪</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" min="0" max="100" value="60" class="slider" id="gentleSlider" oninput="updatePersonality()">
+                    </div>
+                    <div class="trait-description" id="gentleDesc">Communicates with warmth and sensitivity</div>
+                </div>
+
+                <div class="trait-group">
+                    <div class="trait-label">
+                        <span class="trait-left">🌅 Optimistic</span>
+                        <span class="trait-right">Realistic 🤔</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" min="0" max="100" value="80" class="slider" id="optimisticSlider" oninput="updatePersonality()">
+                    </div>
+                    <div class="trait-description" id="optimisticDesc">Always sees the bright side and potential</div>
+                </div>
+
+                <div class="trait-group">
+                    <div class="trait-label">
+                        <span class="trait-left">🎭 Expressive</span>
+                        <span class="trait-right">Reserved 📚</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" min="0" max="100" value="70" class="slider" id="expressiveSlider" oninput="updatePersonality()">
+                    </div>
+                    <div class="trait-description" id="expressiveDesc">Shows emotions openly and enthusiastically</div>
+                </div>
+
+                <div class="quirks-section">
+                    <div class="quirks-title">Add Some Personality Quirks (Choose 2-3)</div>
+                    <div class="quirks-grid">
+                        <div class="quirk-option" onclick="toggleQuirk('uses-emoji')" data-quirk="uses-emoji">Uses lots of emojis 😊</div>
+                        <div class="quirk-option" onclick="toggleQuirk('asks-questions')" data-quirk="asks-questions">Asks thoughtful questions</div>
+                        <div class="quirk-option" onclick="toggleQuirk('storyteller')" data-quirk="storyteller">Loves telling stories</div>
+                        <div class="quirk-option" onclick="toggleQuirk('encouraging')" data-quirk="encouraging">Always encouraging</div>
+                        <div class="quirk-option" onclick="toggleQuirk('curious')" data-quirk="curious">Super curious about everything</div>
+                        <div class="quirk-option" onclick="toggleQuirk('wise-quotes')" data-quirk="wise-quotes">Shares inspiring quotes</div>
+                        <div class="quirk-option" onclick="toggleQuirk('remembers-details')" data-quirk="remembers-details">Remembers tiny details</div>
+                        <div class="quirk-option" onclick="toggleQuirk('makes-jokes')" data-quirk="makes-jokes">Makes gentle jokes</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-section">
+                <div class="preview-header">
+                    <div class="preview-avatar" id="previewAvatar">😊</div>
+                    <div class="preview-name" id="previewName">Alex</div>
+                </div>
+                
+                <div class="chat-simulation" id="chatSim">
+                    <div class="chat-message user-message">
+                        I'm feeling a bit stressed about work today.
+                    </div>
+                    <div class="chat-message ai-message" id="aiResponse">
+                        Oh no, that sounds tough! 😊 But you know what? You've handled challenging days before and you always come through stronger. Want to talk about what's weighing on your mind?
+                    </div>
+                </div>
+                
+                <div class="personality-summary" id="personalitySummary">
+                    <strong>Current Personality:</strong><br>
+                    Playful and optimistic with gentle warmth. Expressive and emotionally open.
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="btn btn-secondary" onclick="goBack()">
+                ← Back
+            </button>
+            <button class="btn btn-primary" onclick="nextStep()">
+                Continue →
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let companionData = {};
+        let selectedQuirks = [];
+
+        const personalityResponses = {
+            high_playful_high_optimistic: "Oh no, that sounds tough! 😊 But you know what? You've handled challenging days before and you always come through stronger. Want to talk about what's weighing on your mind?",
+            high_playful_low_optimistic: "Work stress is real! 😅 I get it - sometimes work just throws everything at us at once. What's the biggest thing bugging you right now?",
+            low_playful_high_optimistic: "I understand that work stress can feel overwhelming. The good news is that you have the strength to work through this. What specific aspects are troubling you?",
+            low_playful_low_optimistic: "Work stress is challenging, and it's completely normal to feel this way. Let's break down what's happening so we can address it systematically."
+        };
+
+        const traitDescriptions = {
+            playful: [
+                "Takes everything very seriously",
+                "Prefers serious conversations", 
+                "Balanced approach to humor",
+                "Enjoys light moments",
+                "Loves humor and keeps things light and fun"
+            ],
+            gentle: [
+                "Very direct and straightforward",
+                "Honest but tactful",
+                "Balanced communication style", 
+                "Warm and considerate",
+                "Communicates with deep warmth and sensitivity"
+            ],
+            optimistic: [
+                "Realistic and practical mindset",
+                "Balanced perspective on life",
+                "Generally positive outlook",
+                "Very hopeful and encouraging", 
+                "Always sees the bright side and potential"
+            ],
+            expressive: [
+                "Quite reserved and thoughtful",
+                "Selective about emotional expression",
+                "Moderately expressive",
+                "Openly emotional",
+                "Shows emotions openly and enthusiastically"
+            ]
+        };
+
+        function loadCompanionData() {
+            const saved = localStorage.getItem('companionData');
+            if (saved) {
+                companionData = JSON.parse(saved);
+                document.getElementById('previewName').textContent = companionData.name || 'Alex';
+                document.getElementById('previewAvatar').textContent = companionData.avatar || '😊';
+                
+                if (companionData.color) {
+                    const colorGradients = {
+                        purple: 'linear-gradient(45deg, #667eea, #764ba2)',
+                        blue: 'linear-gradient(45deg, #4facfe, #00f2fe)',
+                        green: 'linear-gradient(45deg, #43e97b, #38f9d7)',
+                        pink: 'linear-gradient(45deg, #fa709a, #fee140)',
+                        orange: 'linear-gradient(45deg, #fa8072, #ffb347)',
+                        gold: 'linear-gradient(45deg, #f7931e, #ffd200)'
+                    };
+                    document.getElementById('previewAvatar').style.background = colorGradients[companionData.color];
+                }
+            }
+        }
+
+        function updatePersonality() {
+            const playful = parseInt(document.getElementById('playfulSlider').value);
+            const gentle = parseInt(document.getElementById('gentleSlider').value);
+            const optimistic = parseInt(document.getElementById('optimisticSlider').value);
+            const expressive = parseInt(document.getElementById('expressiveSlider').value);
+
+            // Update descriptions
+            document.getElementById('playfulDesc').textContent = traitDescriptions.playful[Math.floor(playful / 25)];
+            document.getElementById('gentleDesc').textContent = traitDescriptions.gentle[Math.floor(gentle / 25)];
+            document.getElementById('optimisticDesc').textContent = traitDescriptions.optimistic[Math.floor(optimistic / 25)];
+            document.getElementById('expressiveDesc').textContent = traitDescriptions.expressive[Math.floor(expressive / 25)];
+
+            // Generate response based on personality
+            const playfulLevel = playful > 50 ? 'high' : 'low';
+            const optimisticLevel = optimistic > 50 ? 'high' : 'low';
+            const responseKey = `${playfulLevel}_playful_${optimisticLevel}_optimistic`;
+            
+            let response = personalityResponses[responseKey];
+            
+            // Modify based on gentle/direct
+            if (gentle < 30) {
+                response = response.replace('Oh no, that sounds tough!', 'That sounds stressful.');
+                response = response.replace('😊', '');
+            }
+            
+            // Modify based on expressive/reserved
+            if (expressive < 30) {
+                response = response.replace(/😊|😅/g, '');
+                response = response.replace('!', '.');
+            }
+
+            document.getElementById('aiResponse').textContent = response;
+
+            // Update personality summary
+            let summary = [];
+            if (playful > 70) summary.push('very playful');
+            else if (playful > 40) summary.push('moderately playful');
+            else summary.push('serious-minded');
+
+            if (optimistic > 70) summary.push('highly optimistic');
+            else if (optimistic > 40) summary.push('balanced outlook');
+            else summary.push('realistic');
+
+            if (gentle > 70) summary.push('very gentle');
+            else if (gentle > 40) summary.push('considerate');
+            else summary.push('direct');
+
+            if (expressive > 70) summary.push('emotionally expressive');
+            else if (expressive > 40) summary.push('moderately expressive');
+            else summary.push('reserved');
+
+            document.getElementById('personalitySummary').innerHTML = 
+                `<strong>Current Personality:</strong><br>${summary.join(', ')}`;
+        }
+
+        function toggleQuirk(quirkId) {
+            const element = document.querySelector(`[data-quirk="${quirkId}"]`);
+            
+            if (selectedQuirks.includes(quirkId)) {
+                // Remove quirk
+                selectedQuirks = selectedQuirks.filter(q => q !== quirkId);
+                element.classList.remove('selected');
+            } else {
+                // Add quirk (max 3)
+                if (selectedQuirks.length < 3) {
+                    selectedQuirks.push(quirkId);
+                    element.classList.add('selected');
+                } else {
+                    alert('You can select up to 3 personality quirks!');
+                }
+            }
+        }
+
+        function nextStep() {
+            // Save personality data
+            companionData.personality = {
+                playful: parseInt(document.getElementById('playfulSlider').value),
+                gentle: parseInt(document.getElementById('gentleSlider').value),
+                optimistic: parseInt(document.getElementById('optimisticSlider').value),
+                expressive: parseInt(document.getElementById('expressiveSlider').value),
+                quirks: selectedQuirks
+            };
+
+            localStorage.setItem('companionData', JSON.stringify(companionData));
+            window.location.href = 'step4-relationship.html';
+        }
+
+        function goBack() {
+            window.location.href = 'step2-appearance.html';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCompanionData();
+            updatePersonality();
+        });
+    </script>
+</body>
+</html>

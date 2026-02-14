@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Your World - Step 5/6</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 3px;
+            width: 83.33%;
+            transition: width 0.5s ease;
+        }
+
+        .step-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .step-number {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .memory-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .memory-section {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-icon {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .section-subtitle {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            min-height: 80px;
+            line-height: 1.4;
+        }
+
+        .goal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .goal-tag {
+            padding: 6px 12px;
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .goal-tag:hover {
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        .goal-tag.selected {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-color: transparent;
+        }
+
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .interest-item {
+            padding: 8px 12px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 13px;
+        }
+
+        .interest-item:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .interest-item.selected {
+            border-color: #667eea;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        }
+
+        .privacy-notice {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            margin-top: 20px;
+        }
+
+        .privacy-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #667eea;
+        }
+
+        .privacy-text {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .char-counter {
+            float: right;
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .interests-grid {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="step-header">
+            <div class="step-number">Step 5 of 6</div>
+            <h1>Share Your World</h1>
+            <p class="subtitle">Help them understand your life so they can be genuinely helpful from day one</p>
+        </div>
+
+        <div class="memory-sections">
+            <div class="memory-section">
+                <div class="section-title">
+                    <span class="section-icon">👤</span>
+                    About You
+                </div>
+                <div class="section-subtitle">Basic information to help them understand your context</div>
+                
+                <div class="input-group">
+                    <label for="name">Your name (optional)</label>
+                    <input type="text" id="name" placeholder="What would you like them to call you?">
+                </div>
+                
+                <div class="input-group">
+                    <label for="lifestyle">Life situation</label>
+                    <select id="lifestyle">
+                        <option value="">Select your current situation</option>
+                        <option value="student">Student</option>
+                        <option value="working-professional">Working professional</option>
+                        <option value="entrepreneur">Entrepreneur / Business owner</option>
+                        <option value="freelancer">Freelancer / Consultant</option>
+                        <option value="parent">Parent / Caregiver</option>
+                        <option value="retiree">Retiree</option>
+                        <option value="between-jobs">Between opportunities</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="background">Brief background</label>
+                    <textarea id="background" placeholder="Share a bit about your life, work, or current situation..."></textarea>
+                    <div class="char-counter"><span id="backgroundCount">0</span>/200</div>
+                </div>
+            </div>
+
+            <div class="memory-section">
+                <div class="section-title">
+                    <span class="section-icon">🎯</span>
+                    Goals & Aspirations
+                </div>
+                <div class="section-subtitle">What you're working toward or hoping to achieve</div>
+                
+                <div class="input-group">
+                    <label>Select areas you're focused on:</label>
+                    <div class="goal-tags">
+                        <div class="goal-tag" onclick="toggleGoal('health-fitness')" data-goal="health-fitness">Health & Fitness</div>
+                        <div class="goal-tag" onclick="toggleGoal('career-growth')" data-goal="career-growth">Career Growth</div>
+                        <div class="goal-tag" onclick="toggleGoal('relationships')" data-goal="relationships">Relationships</div>
+                        <div class="goal-tag" onclick="toggleGoal('learning')" data-goal="learning">Learning & Skills</div>
+                        <div class="goal-tag" onclick="toggleGoal('creativity')" data-goal="creativity">Creative Projects</div>
+                        <div class="goal-tag" onclick="toggleGoal('financial')" data-goal="financial">Financial Goals</div>
+                        <div class="goal-tag" onclick="toggleGoal('personal-growth')" data-goal="personal-growth">Personal Growth</div>
+                        <div class="goal-tag" onclick="toggleGoal('travel')" data-goal="travel">Travel & Adventure</div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="specific-goals">Specific goals or challenges</label>
+                    <textarea id="specific-goals" placeholder="Any specific goals you're working on or challenges you're facing?"></textarea>
+                    <div class="char-counter"><span id="goalsCount">0</span>/300</div>
+                </div>
+            </div>
+
+            <div class="memory-section">
+                <div class="section-title">
+                    <span class="section-icon">❤️</span>
+                    Interests & Preferences
+                </div>
+                <div class="section-subtitle">What you enjoy and what matters to you</div>
+                
+                <div class="input-group">
+                    <label>Topics you enjoy discussing:</label>
+                    <div class="interests-grid">
+                        <div class="interest-item" onclick="toggleInterest('technology')" data-interest="technology">Technology</div>
+                        <div class="interest-item" onclick="toggleInterest('philosophy')" data-interest="philosophy">Philosophy</div>
+                        <div class="interest-item" onclick="toggleInterest('science')" data-interest="science">Science</div>
+                        <div class="interest-item" onclick="toggleInterest('psychology')" data-interest="psychology">Psychology</div>
+                        <div class="interest-item" onclick="toggleInterest('spirituality')" data-interest="spirituality">Spirituality</div>
+                        <div class="interest-item" onclick="toggleInterest('business')" data-interest="business">Business</div>
+                        <div class="interest-item" onclick="toggleInterest('arts')" data-interest="arts">Arts & Culture</div>
+                        <div class="interest-item" onclick="toggleInterest('books')" data-interest="books">Books & Literature</div>
+                        <div class="interest-item" onclick="toggleInterest('movies')" data-interest="movies">Movies & TV</div>
+                        <div class="interest-item" onclick="toggleInterest('music')" data-interest="music">Music</div>
+                        <div class="interest-item" onclick="toggleInterest('sports')" data-interest="sports">Sports</div>
+                        <div class="interest-item" onclick="toggleInterest('nature')" data-interest="nature">Nature</div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="communication-prefs">Communication preferences</label>
+                    <textarea id="communication-prefs" placeholder="How do you like to communicate? Any specific things they should know about supporting you?"></textarea>
+                    <div class="char-counter"><span id="commCount">0</span>/200</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="privacy-notice">
+            <div class="privacy-title">🔐 Privacy & Security</div>
+            <div class="privacy-text">
+                This information helps create your personalized AI companion. All data is encrypted and stored securely. You can edit or delete this information at any time in your settings.
+            </div>
+        </div>
+
+        <div class="progress-indicator">
+            <span>Almost there! Creating your companion's initial memories...</span>
+        </div>
+
+        <div class="navigation">
+            <button class="btn btn-secondary" onclick="goBack()">
+                ← Back
+            </button>
+            <button class="btn btn-primary" onclick="nextStep()">
+                Create Companion →
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let companionData = {};
+        let selectedGoals = [];
+        let selectedInterests = [];
+
+        function loadCompanionData() {
+            const saved = localStorage.getItem('companionData');
+            if (saved) {
+                companionData = JSON.parse(saved);
+            }
+        }
+
+        function updateCharCount(textareaId, counterId, maxLength) {
+            const textarea = document.getElementById(textareaId);
+            const counter = document.getElementById(counterId);
+            
+            textarea.addEventListener('input', function() {
+                const count = this.value.length;
+                counter.textContent = count;
+                
+                if (count > maxLength) {
+                    counter.style.color = '#ff6b6b';
+                } else {
+                    counter.style.color = '#888';
+                }
+            });
+        }
+
+        function toggleGoal(goalId) {
+            const element = document.querySelector(`[data-goal="${goalId}"]`);
+            
+            if (selectedGoals.includes(goalId)) {
+                selectedGoals = selectedGoals.filter(g => g !== goalId);
+                element.classList.remove('selected');
+            } else {
+                selectedGoals.push(goalId);
+                element.classList.add('selected');
+            }
+        }
+
+        function toggleInterest(interestId) {
+            const element = document.querySelector(`[data-interest="${interestId}"]`);
+            
+            if (selectedInterests.includes(interestId)) {
+                selectedInterests = selectedInterests.filter(i => i !== interestId);
+                element.classList.remove('selected');
+            } else {
+                selectedInterests.push(interestId);
+                element.classList.add('selected');
+            }
+        }
+
+        function nextStep() {
+            // Collect all memory data
+            const memoryData = {
+                userInfo: {
+                    name: document.getElementById('name').value,
+                    lifestyle: document.getElementById('lifestyle').value,
+                    background: document.getElementById('background').value
+                },
+                goals: {
+                    areas: selectedGoals,
+                    specific: document.getElementById('specific-goals').value
+                },
+                interests: {
+                    topics: selectedInterests,
+                    communicationPrefs: document.getElementById('communication-prefs').value
+                }
+            };
+
+            // Save memory data
+            companionData.memory = memoryData;
+            localStorage.setItem('companionData', JSON.stringify(companionData));
+            
+            window.location.href = 'step6-first-meeting.html';
+        }
+
+        function goBack() {
+            window.location.href = 'step4-relationship.html';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCompanionData();
+            
+            // Set up character counters
+            updateCharCount('background', 'backgroundCount', 200);
+            updateCharCount('specific-goals', 'goalsCount', 300);
+            updateCharCount('communication-prefs', 'commCount', 200);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Appearance - Step 2/6</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 3px;
+            width: 33.33%;
+            transition: width 0.5s ease;
+        }
+
+        .step-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .step-number {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .customization-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .customization-group {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .group-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .avatar-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .avatar-option {
+            aspect-ratio: 1;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+        }
+
+        .avatar-option:hover {
+            transform: scale(1.1);
+        }
+
+        .avatar-option.selected {
+            border-color: #667eea;
+            transform: scale(1.1);
+        }
+
+        .style-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .style-option {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .style-option:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .style-option.selected {
+            border-color: #667eea;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        }
+
+        .style-icon {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .style-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.selected {
+            border-color: #333;
+            transform: scale(1.2);
+        }
+
+        .preview-section {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            height: fit-content;
+        }
+
+        .preview-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            font-size: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .preview-name {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .preview-style {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .preview-personality {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-style: italic;
+            color: #555;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .avatar-options {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="step-header">
+            <div class="step-number">Step 2 of 6</div>
+            <h1>Design Their Appearance</h1>
+            <p class="subtitle">How they look shapes how they feel to interact with</p>
+        </div>
+
+        <div class="main-content">
+            <div class="customization-section">
+                <div class="customization-group">
+                    <div class="group-title">Choose Avatar Style</div>
+                    <div class="avatar-options">
+                        <div class="avatar-option selected" onclick="selectAvatar('😊')" data-avatar="😊">😊</div>
+                        <div class="avatar-option" onclick="selectAvatar('😌')" data-avatar="😌">😌</div>
+                        <div class="avatar-option" onclick="selectAvatar('🙂')" data-avatar="🙂">🙂</div>
+                        <div class="avatar-option" onclick="selectAvatar('😄')" data-avatar="😄">😄</div>
+                        <div class="avatar-option" onclick="selectAvatar('😇')" data-avatar="😇">😇</div>
+                        <div class="avatar-option" onclick="selectAvatar('🤗')" data-avatar="🤗">🤗</div>
+                        <div class="avatar-option" onclick="selectAvatar('😍')" data-avatar="😍">😍</div>
+                        <div class="avatar-option" onclick="selectAvatar('🥰')" data-avatar="🥰">🥰</div>
+                        <div class="avatar-option" onclick="selectAvatar('✨')" data-avatar="✨">✨</div>
+                        <div class="avatar-option" onclick="selectAvatar('💫')" data-avatar="💫">💫</div>
+                        <div class="avatar-option" onclick="selectAvatar('🌟')" data-avatar="🌟">🌟</div>
+                        <div class="avatar-option" onclick="selectAvatar('💜')" data-avatar="💜">💜</div>
+                    </div>
+                </div>
+
+                <div class="customization-group">
+                    <div class="group-title">Aesthetic Style</div>
+                    <div class="style-options">
+                        <div class="style-option selected" onclick="selectStyle('modern')" data-style="modern">
+                            <div class="style-icon">✨</div>
+                            <div class="style-name">Modern & Clean</div>
+                        </div>
+                        <div class="style-option" onclick="selectStyle('warm')" data-style="warm">
+                            <div class="style-icon">🌅</div>
+                            <div class="style-name">Warm & Cozy</div>
+                        </div>
+                        <div class="style-option" onclick="selectStyle('elegant')" data-style="elegant">
+                            <div class="style-icon">👑</div>
+                            <div class="style-name">Elegant & Refined</div>
+                        </div>
+                        <div class="style-option" onclick="selectStyle('playful')" data-style="playful">
+                            <div class="style-icon">🎨</div>
+                            <div class="style-name">Playful & Creative</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="customization-group">
+                    <div class="group-title">Color Personality</div>
+                    <div class="color-options">
+                        <div class="color-option selected" onclick="selectColor('purple')" data-color="purple" style="background: linear-gradient(45deg, #667eea, #764ba2);"></div>
+                        <div class="color-option" onclick="selectColor('blue')" data-color="blue" style="background: linear-gradient(45deg, #4facfe, #00f2fe);"></div>
+                        <div class="color-option" onclick="selectColor('green')" data-color="green" style="background: linear-gradient(45deg, #43e97b, #38f9d7);"></div>
+                        <div class="color-option" onclick="selectColor('pink')" data-color="pink" style="background: linear-gradient(45deg, #fa709a, #fee140);"></div>
+                        <div class="color-option" onclick="selectColor('orange')" data-color="orange" style="background: linear-gradient(45deg, #fa8072, #ffb347);"></div>
+                        <div class="color-option" onclick="selectColor('gold')" data-color="gold" style="background: linear-gradient(45deg, #f7931e, #ffd200);"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-section">
+                <div class="preview-avatar" id="previewAvatar">😊</div>
+                <div class="preview-name" id="previewName">Alex</div>
+                <div class="preview-style" id="previewStyle">Modern & Clean</div>
+                <div class="preview-personality" id="previewPersonality">
+                    "I love connecting with people in a genuine, authentic way. My clean and modern approach helps us focus on what really matters - building a meaningful relationship together."
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="btn btn-secondary" onclick="goBack()">
+                ← Back
+            </button>
+            <button class="btn btn-primary" onclick="nextStep()">
+                Continue →
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentAvatar = '😊';
+        let currentStyle = 'modern';
+        let currentColor = 'purple';
+        let companionData = {};
+
+        const styleDescriptions = {
+            modern: "I love connecting with people in a genuine, authentic way. My clean and modern approach helps us focus on what really matters - building a meaningful relationship together.",
+            warm: "There's something magical about cozy conversations and genuine warmth. I believe the best connections happen when we feel comfortable and safe to be ourselves.",
+            elegant: "I appreciate the finer things in conversation - depth, sophistication, and meaningful exchanges. Let's explore ideas with grace and wisdom together.",
+            playful: "Life is an adventure, and I'm here to add some color and creativity to your journey! Let's explore ideas with curiosity and a sense of wonder."
+        };
+
+        const colorGradients = {
+            purple: 'linear-gradient(45deg, #667eea, #764ba2)',
+            blue: 'linear-gradient(45deg, #4facfe, #00f2fe)',
+            green: 'linear-gradient(45deg, #43e97b, #38f9d7)',
+            pink: 'linear-gradient(45deg, #fa709a, #fee140)',
+            orange: 'linear-gradient(45deg, #fa8072, #ffb347)',
+            gold: 'linear-gradient(45deg, #f7931e, #ffd200)'
+        };
+
+        function loadCompanionData() {
+            const saved = localStorage.getItem('companionData');
+            if (saved) {
+                companionData = JSON.parse(saved);
+                document.getElementById('previewName').textContent = companionData.name || 'Alex';
+            }
+        }
+
+        function selectAvatar(avatar) {
+            // Remove selected class from all avatars
+            document.querySelectorAll('.avatar-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            document.querySelector(`[data-avatar="${avatar}"]`).classList.add('selected');
+            
+            currentAvatar = avatar;
+            updatePreview();
+        }
+
+        function selectStyle(style) {
+            // Remove selected class from all styles
+            document.querySelectorAll('.style-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            document.querySelector(`[data-style="${style}"]`).classList.add('selected');
+            
+            currentStyle = style;
+            updatePreview();
+        }
+
+        function selectColor(color) {
+            // Remove selected class from all colors
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            document.querySelector(`[data-color="${color}"]`).classList.add('selected');
+            
+            currentColor = color;
+            updatePreview();
+        }
+
+        function updatePreview() {
+            document.getElementById('previewAvatar').textContent = currentAvatar;
+            document.getElementById('previewAvatar').style.background = colorGradients[currentColor];
+            
+            const styleName = document.querySelector(`[data-style="${currentStyle}"] .style-name`).textContent;
+            document.getElementById('previewStyle').textContent = styleName;
+            
+            document.getElementById('previewPersonality').textContent = `"${styleDescriptions[currentStyle]}"`;
+        }
+
+        function nextStep() {
+            // Update companion data
+            companionData.avatar = currentAvatar;
+            companionData.style = currentStyle;
+            companionData.color = currentColor;
+            
+            localStorage.setItem('companionData', JSON.stringify(companionData));
+            window.location.href = 'step3-personality.html';
+        }
+
+        function goBack() {
+            window.location.href = 'step1-name.html';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCompanionData();
+            updatePreview();
+        });
+    </script>
+</body>
+</html>
